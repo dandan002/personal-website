@@ -1,460 +1,145 @@
+import Image from "next/image";
+import Built from "@/components/Built";
+import FoodMap from "@/components/FoodMap";
 import Nav from "@/components/Nav";
-import ScrollReveal from "@/components/ScrollReveal";
-import { PERSONAL, EDUCATION, EXPERIENCE, SKILLS, PROJECTS, INVOLVEMENT } from "@/lib/data";
+import Opening from "@/components/Opening";
+import { EDUCATION, EXPERIENCE, FOOD, INVOLVEMENT, MORE, PERSONAL, PROJECTS, SKILLS, TEXT_ONLY } from "@/lib/data";
+
+const lead = "text-[clamp(25px,2.3vw,33px)] leading-[1.3] tracking-[-.01em]";
+const label = "mb-[22px] font-normal text-muted";
+const links = "flex flex-wrap gap-x-6 gap-y-1";
 
 export default function Home() {
-
   return (
     <>
       <Nav />
 
-      <main id="top" style={{ maxWidth: "900px", margin: "0 auto", padding: "0 2rem" }}>
-
-        {/* ── Hero ── */}
-        <section
-          style={{
-            minHeight: "100svh",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            paddingTop: "6rem",
-            paddingBottom: "4rem",
-          }}
-        >
-          <ScrollReveal>
-            <p className="section-label">Based in Princeton, NJ</p>
-            <h1
-              className="display-heading"
-              style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)", marginBottom: "1.5rem" }}
-            >
-              {PERSONAL.name}
+      <main>
+        <Opening projects={PROJECTS}>
+          <div className="wrap">
+            <h1 className={`${lead} max-w-[23em] text-pretty`}>
+              I’m Daniel. <span className="text-muted">{PERSONAL.title}. {PERSONAL.bio}</span>
             </h1>
-            <p
-              style={{
-                fontFamily: "var(--font-display)",
-                fontSize: "clamp(1.1rem, 2.5vw, 1.5rem)",
-                fontWeight: 500,
-                color: "var(--color-muted)",
-                marginBottom: "2rem",
-                letterSpacing: "-0.01em",
-              }}
-            >
-              {PERSONAL.title}
+            <p className={`${links} mt-[18px]`}>
+              <a href={`mailto:${PERSONAL.email}`} className="link">Email</a>
+              <ExternalLink href={PERSONAL.github}>GitHub</ExternalLink>
+              <ExternalLink href={PERSONAL.linkedin}>LinkedIn</ExternalLink>
+              <ExternalLink href="/resume.pdf">Resume</ExternalLink>
             </p>
-            <p
-              style={{
-                maxWidth: "540px",
-                color: "var(--color-muted)",
-                lineHeight: 1.7,
-                marginBottom: "3rem",
-                fontSize: "13px",
-              }}
-            >
-              {PERSONAL.bio}
-            </p>
-
-            <div style={{ display: "flex", gap: "1.25rem", flexWrap: "wrap" }}>
-              <a href={`mailto:${PERSONAL.email}`} className="link" style={{ fontSize: "12px" }}>
-                Email
-              </a>
-              <a href={PERSONAL.github} target="_blank" rel="noopener noreferrer" className="link" style={{ fontSize: "12px" }}>
-                GitHub
-              </a>
-              <a href={PERSONAL.linkedin} target="_blank" rel="noopener noreferrer" className="link" style={{ fontSize: "12px" }}>
-                LinkedIn
-              </a>
-              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="link" style={{ fontSize: "12px", color: "var(--color-accent)", borderColor: "var(--color-accent)" }}>
-                Resume ↓
-              </a>
-            </div>
-          </ScrollReveal>
-
-          {/* scroll hint */}
-          <div
-            style={{
-              position: "absolute",
-              bottom: "2.5rem",
-              left: "50%",
-              transform: "translateX(-50%)",
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: "6px",
-              opacity: 0.3,
-            }}
-          >
-            <div
-              style={{
-                width: "1px",
-                height: "40px",
-                background: "var(--color-muted)",
-                animation: "pulse 2s ease-in-out infinite",
-              }}
-            />
           </div>
-        </section>
+        </Opening>
 
-        <hr className="divider" />
+        <Built />
 
-        {/* ── Resume ── */}
-        <section
-          id="resume"
-          style={{ padding: "6rem 0" }}
-        >
-          <ScrollReveal>
-            <p className="section-label">Experience & Education</p>
-          </ScrollReveal>
-
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
-              gap: "4rem",
-            }}
-          >
-            {/* Education */}
-            <div>
-              <ScrollReveal delay={100}>
-                <h2
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 600,
-                    fontSize: "16px",
-                    marginBottom: "2rem",
-                    color: "var(--color-text)",
-                    letterSpacing: "-0.01em",
-                  }}
-                >
-                  Education
-                </h2>
-              </ScrollReveal>
-
-              <ScrollReveal stagger delay={150}>
-                {EDUCATION.map((edu) => (
-                  <div key={edu.school} style={{ display: "flex", gap: "1rem", marginBottom: "2rem" }}>
-                    <div className="timeline-dot" />
-                    <div>
-                      <div style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "14px", marginBottom: "2px" }}>
-                        {edu.school}
-                      </div>
-                      <div style={{ fontSize: "12px", color: "var(--color-muted)", marginBottom: "4px" }}>
-                        {edu.degree}
-                      </div>
-                      <div style={{ fontSize: "11px", color: "var(--color-muted)", marginBottom: "8px" }}>
-                        {edu.minor}
-                      </div>
-                      <div style={{ fontSize: "11px", color: "var(--color-accent)", letterSpacing: "0.05em", marginBottom: "8px" }}>
-                        {edu.period}
-                      </div>
-                    </div>
+        <section className="pt-[clamp(40px,8vh,80px)] pb-[clamp(80px,14vh,140px)]">
+          <div className="wrap">
+            <h2 className={label}>Also</h2>
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-x-8 gap-y-12">
+              {MORE.map((p) => (
+                <a key={p.name} href={p.url} target="_blank" rel="noopener noreferrer" className="rise group block min-w-0">
+                  <div className="relative aspect-16/10 overflow-hidden rounded-xl bg-panel">
+                    <Image
+                      src={p.image}
+                      alt={p.alt}
+                      fill
+                      unoptimized
+                      className="object-cover object-left-top transition-transform duration-700 ease-settle group-hover:scale-[1.025]"
+                    />
+                    <span className="absolute inset-0 rounded-xl border border-ink/8" />
                   </div>
-                ))}
-
-                {/* Skills */}
-                <div style={{ marginTop: "2.5rem" }}>
-                  <div style={{ fontSize: "11px", color: "var(--color-muted)", marginBottom: "12px", letterSpacing: "0.1em", textTransform: "uppercase" }}>
-                    Skills
-                  </div>
-                  <div style={{ marginBottom: "8px" }}>
-                    <span style={{ fontSize: "10px", color: "var(--color-muted)", letterSpacing: "0.08em", textTransform: "uppercase", marginRight: "8px" }}>Languages</span>
-                    <span style={{ fontSize: "12px" }}>{SKILLS.languages.join(", ")}</span>
-                  </div>
-                  <div style={{ marginBottom: "8px" }}>
-                    <span style={{ fontSize: "10px", color: "var(--color-muted)", letterSpacing: "0.08em", textTransform: "uppercase", marginRight: "8px" }}>Tools</span>
-                    <span style={{ fontSize: "12px" }}>{SKILLS.tools.join(", ")}</span>
-                  </div>
-                  <div>
-                    <span style={{ fontSize: "10px", color: "var(--color-muted)", letterSpacing: "0.08em", textTransform: "uppercase", marginRight: "8px" }}>Spoken</span>
-                    <span style={{ fontSize: "12px" }}>{SKILLS.spoken.join(", ")}</span>
-                  </div>
-                </div>
-              </ScrollReveal>
-            </div>
-
-            {/* Experience */}
-            <div>
-              <ScrollReveal delay={100}>
-                <h2
-                  style={{
-                    fontFamily: "var(--font-display)",
-                    fontWeight: 600,
-                    fontSize: "16px",
-                    marginBottom: "2rem",
-                    color: "var(--color-text)",
-                    letterSpacing: "-0.01em",
-                  }}
-                >
-                  Experience
-                </h2>
-              </ScrollReveal>
-
-              <ScrollReveal stagger delay={150}>
-                {EXPERIENCE.map((exp) => (
-                  <div key={exp.org + exp.period} style={{ display: "flex", gap: "1rem", marginBottom: "2rem" }}>
-                    <div className="timeline-dot" />
-                    <div>
-                      <div style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "14px", marginBottom: "2px" }}>
-                        {exp.role}
-                      </div>
-                      <div style={{ fontSize: "12px", color: "var(--color-muted)", marginBottom: "4px" }}>
-                        {exp.org}
-                      </div>
-                      <div style={{ fontSize: "11px", color: "var(--color-accent)", letterSpacing: "0.05em", marginBottom: "8px" }}>
-                        {exp.period}
-                      </div>
-                      <div style={{ fontSize: "12px", color: "var(--color-muted)", lineHeight: 1.6 }}>
-                        {exp.desc}
-                      </div>
-                    </div>
-                  </div>
-                ))}
-              </ScrollReveal>
-            </div>
-          </div>
-        </section>
-
-        <hr className="divider" />
-
-        {/* ── Projects ── */}
-        <section
-          id="projects"
-          style={{ padding: "6rem 0" }}
-        >
-          <ScrollReveal>
-            <p className="section-label">GitHub Projects</p>
-          </ScrollReveal>
-
-          <ScrollReveal stagger delay={100}>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
-                gap: "1px",
-                border: "1px solid var(--color-border)",
-                overflow: "hidden",
-              }}
-            >
-              {PROJECTS.map((repo) => (
-                <a
-                  key={repo.name}
-                  href={repo.html_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-card"
-                  style={{ display: "block", textDecoration: "none" }}
-                >
-                  <div
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontWeight: 600,
-                      fontSize: "14px",
-                      color: "var(--color-text)",
-                      marginBottom: "8px",
-                      letterSpacing: "-0.01em",
-                    }}
-                  >
-                    {repo.name}
-                  </div>
-                  <p
-                    style={{
-                      fontSize: "12px",
-                      color: "var(--color-muted)",
-                      lineHeight: 1.6,
-                      marginBottom: "1.25rem",
-                      flexGrow: 1,
-                    }}
-                  >
-                    {repo.description || "No description provided."}
-                  </p>
-                  <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
-                    {repo.language && (
-                      <span className="tag">{repo.language}</span>
-                    )}
-                    {repo.stargazers_count > 0 && (
-                      <span style={{ fontSize: "11px", color: "var(--color-muted)" }}>
-                        ★ {repo.stargazers_count}
-                      </span>
-                    )}
-                  </div>
+                  <h3 className="mt-4 text-[18px]">{p.name}</h3>
+                  <p className="mt-0.5 text-muted">{p.summary}</p>
                 </a>
               ))}
             </div>
-          </ScrollReveal>
-
-          <ScrollReveal delay={300}>
-            <div style={{ marginTop: "2rem", textAlign: "right" }}>
-              <a
-                href={PERSONAL.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="nav-link"
-                style={{ fontSize: "11px" }}
-              >
-                View all on GitHub →
-              </a>
-            </div>
-          </ScrollReveal>
+            {TEXT_ONLY.map((p) => (
+              <div key={p.name} className="rise mt-12 border-t border-line pt-5">
+                <h3 className="text-[18px]"><ExternalLink href={p.url}>{p.name}</ExternalLink></h3>
+                <p className="text-muted">{p.summary}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
-        <hr className="divider" />
-
-        {/* ── Campus Involvement ── */}
-        <section
-          id="involvement"
-          style={{ padding: "6rem 0" }}
-        >
-          <ScrollReveal>
-            <p className="section-label">Campus Involvement</p>
-          </ScrollReveal>
-
-          <ScrollReveal stagger delay={100}>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fill, minmax(260px, 1fr))",
-                gap: "1px",
-                border: "1px solid var(--color-border)",
-                overflow: "hidden",
-              }}
-            >
-              {INVOLVEMENT.map((item) => (
-                <div
-                  key={item.org}
-                  style={{
-                    padding: "1.25rem 1.5rem",
-                    background: "var(--color-surface)",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: "4px",
-                  }}
-                >
-                  <div
-                    style={{
-                      fontFamily: "var(--font-display)",
-                      fontWeight: 600,
-                      fontSize: "13px",
-                      color: "var(--color-text)",
-                      letterSpacing: "-0.01em",
-                    }}
-                  >
-                    {item.org}
-                  </div>
-                  {item.role && (
-                    <div style={{ fontSize: "11px", color: "var(--color-accent)", letterSpacing: "0.04em" }}>
-                      {item.role}
-                    </div>
-                  )}
-                </div>
+        <section id="experience" className="scroll-mt-21 pb-[clamp(80px,14vh,140px)]">
+          <div className="wrap">
+            <h2 className={label}>Experience</h2>
+            {EXPERIENCE.map((job) => (
+              <Row key={job.org} side={job.period}>
+                <h3 className="text-[18px]">{job.org}</h3>
+                <p>{job.role}</p>
+                <p className="mt-1 max-w-[40em] text-muted">{job.desc}</p>
+              </Row>
+            ))}
+            {EDUCATION.map((e) => (
+              <Row key={e.school} side={e.period}>
+                <h3 className="text-[18px]">{e.school}</h3>
+                <p>{e.degree}</p>
+                <p className="mt-1 text-muted">{e.minor}</p>
+              </Row>
+            ))}
+            <Row side="On campus">
+              {INVOLVEMENT.map(({ org, role }) => (
+                <p key={org}>{role ? `${org}, ${role}` : org}</p>
               ))}
-            </div>
-          </ScrollReveal>
+            </Row>
+            <Row side="Skills">
+              {[SKILLS.languages, SKILLS.tools, SKILLS.spoken].map((list) => (
+                <p key={list[0]}>{list.join(", ")}</p>
+              ))}
+            </Row>
+          </div>
         </section>
 
-        <hr className="divider" />
-
-        {/* ── Food ── */}
-        <section
-          id="food"
-          style={{ padding: "6rem 0" }}
-        >
-          <ScrollReveal>
-            <p className="section-label">Food</p>
-            <h2
-              style={{
-                fontFamily: "var(--font-display)",
-                fontWeight: 600,
-                fontSize: "clamp(1.4rem, 3vw, 2rem)",
-                marginBottom: "1rem",
-                letterSpacing: "-0.02em",
-              }}
-            >
-              Eating my way around.
-            </h2>
-            <p style={{ fontSize: "13px", color: "var(--color-muted)", maxWidth: "480px", lineHeight: 1.7, marginBottom: "2rem" }}>
-              I keep a running list of places I&apos;ve been and want to go — hit me up for recs.
-            </p>
-            <div style={{ display: "flex", gap: "1.25rem", flexWrap: "wrap" }}>
-              <a
-                href="https://maps.app.goo.gl/HnVFL9gccERuvyZH7"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link"
-                style={{ fontSize: "13px" }}
-              >
-                Google Maps List
-              </a>
-              <a
-                href="https://beliapp.co/app/itsdaniel"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="link"
-                style={{ fontSize: "13px" }}
-              >
-                Beli @itsdaniel
-              </a>
+        <section id="food" className="scroll-mt-21 pb-[clamp(80px,14vh,140px)]">
+          <div className="wrap flex flex-wrap items-center gap-x-16 gap-y-7">
+            <div className="min-w-0 flex-[0_1_340px]">
+              <h2 className="mb-3.5 font-normal text-muted">Food</h2>
+              <p className="text-[20px] font-medium">{FOOD.heading}</p>
+              <p className="mt-2 text-muted">{FOOD.blurb}</p>
+              <p className={`${links} mt-3`}>
+                <ExternalLink href={FOOD.mapsList}>Google Maps list</ExternalLink>
+                <ExternalLink href={FOOD.beli}>Beli @itsdaniel</ExternalLink>
+              </p>
             </div>
-          </ScrollReveal>
-        </section>
-
-        <hr className="divider" />
-
-        {/* ── Contact / Footer ── */}
-        <section
-          id="contact"
-          style={{ padding: "6rem 0 4rem" }}
-        >
-          <ScrollReveal>
-            <p className="section-label">Get in touch</p>
-            <h2
-              className="display-heading"
-              style={{ fontSize: "clamp(1.8rem, 4vw, 3rem)", marginBottom: "1.25rem" }}
-            >
-              Let&apos;s talk.
-            </h2>
-            <p style={{ fontSize: "13px", color: "var(--color-muted)", maxWidth: "400px", lineHeight: 1.7, marginBottom: "2.5rem" }}>
-              Open to research, internships, and interesting projects.
-            </p>
-
-            <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap", marginBottom: "4rem" }}>
-              <a href={`mailto:${PERSONAL.email}`} className="link" style={{ fontSize: "13px" }}>
-                {PERSONAL.email}
-              </a>
-              <a href={PERSONAL.linkedin} target="_blank" rel="noopener noreferrer" className="link" style={{ fontSize: "13px" }}>
-                LinkedIn
-              </a>
-              <a href={PERSONAL.github} target="_blank" rel="noopener noreferrer" className="link" style={{ fontSize: "13px" }}>
-                GitHub
-              </a>
-            </div>
-          </ScrollReveal>
-
-          <hr className="divider" style={{ marginBottom: "2rem" }} />
-
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: "1rem",
-            }}
-          >
-            <span style={{ fontSize: "11px", color: "var(--color-muted)", letterSpacing: "0.04em" }}>
-              © 2026 Daniel Jung
-            </span>
-            <span style={{ fontSize: "11px", color: "var(--color-muted)", letterSpacing: "0.04em" }}>
-              Princeton, NJ
-            </span>
+            <FoodMap />
           </div>
         </section>
       </main>
 
-      <style>{`
-        @keyframes pulse {
-          0%, 100% { opacity: 0.3; transform: scaleY(1); }
-          50% { opacity: 0.6; transform: scaleY(0.7); }
-        }
-      `}</style>
+      <footer id="contact" className="bg-footer">
+        <div className="wrap pt-[clamp(64px,11vh,110px)] pb-8">
+          <h2 className={lead}>
+            Let’s talk. <span className="text-muted">Open to research, internships, and interesting projects.</span>
+          </h2>
+          <p className={`${links} mt-[18px]`}>
+            <a href={`mailto:${PERSONAL.email}`} className="link">{PERSONAL.email}</a>
+            <ExternalLink href={PERSONAL.linkedin}>LinkedIn</ExternalLink>
+            <ExternalLink href={PERSONAL.github}>GitHub</ExternalLink>
+          </p>
+          <p className="mt-[clamp(56px,10vh,100px)] flex flex-wrap justify-between gap-2 text-[15px] text-muted">
+            <span>© {new Date().getFullYear()} {PERSONAL.name}</span>
+            <span>{PERSONAL.location}</span>
+          </p>
+        </div>
+      </footer>
     </>
+  );
+}
+
+function ExternalLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className="link">
+      {children}
+    </a>
+  );
+}
+
+function Row({ side, children }: { side: string; children: React.ReactNode }) {
+  return (
+    <article className="rise flex flex-wrap gap-x-16 gap-y-1 border-t border-line py-[22px]">
+      <p className="max-w-full flex-[0_0_340px] text-muted">{side}</p>
+      <div className="min-w-0 flex-[1_1_340px]">{children}</div>
+    </article>
   );
 }
