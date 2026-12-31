@@ -47,7 +47,7 @@ export const EXPERIENCE = [
 export const SKILLS = {
   languages: ["C", "C++", "Python", "MS SQL", "LaTeX", "MATLAB"],
   tools: ["Git", "Docker", "UNIX", "KiCAD", "React", "Next.js"],
-  spoken: ["English (Native)", "Korean (TOPIK Level 6)"],
+  spoken: ["English (native)", "Korean (TOPIK Level 6)"],
 };
 
 export const INVOLVEMENT = [
@@ -56,31 +56,151 @@ export const INVOLVEMENT = [
   { org: "Fed Challenge", role: "Labor Researcher" },
   { org: "James Madison Program", role: "Undergraduate Fellow" },
   { org: "COS Council", role: "Finance Chair" },
-  { org: "Korean Students' Association", role: "" },
+  { org: "Korean Students’ Association", role: "" },
   { org: "Asian American Student Association", role: "" },
   { org: "E-Club Forge", role: "" },
 ];
 
-export const PROJECTS = [
+const GITHUB = "https://github.com/dandan002";
+
+export type Project = {
+  name: string;
+  summary: string;
+  url: string;
+  image: string;
+  alt: string;
+};
+
+/** Cards in the opening wheel, in order. */
+export const PROJECTS: Project[] = [
+  {
+    name: "scholes",
+    summary: "A medieval trading-hall game that teaches FX options.",
+    url: `${GITHUB}/scholes`,
+    image: "/work/card-scholes.webp",
+    alt: "Scholes title screen: a walled hill town",
+  },
   {
     name: "globetime",
-    description: "A fun UI for time zone calculations. Spin a 3D Earth and figure out if it's too late to Slack Tokyo.",
-    html_url: "https://github.com/dandan002/globetime",
-    language: "JavaScript",
-    stargazers_count: 0,
+    summary: "Spin a 3D Earth and figure out if it's too late to Slack Tokyo.",
+    url: `${GITHUB}/globetime`,
+    image: "/work/card-globe.webp",
+    alt: "GlobeTime: a dark globe beside a list of city times",
   },
   {
     name: "laser-turret",
-    description: "Car that tracks a target, follows up to a point, and points a laser at it. Built for ECE 302 @ Princeton.",
-    html_url: "https://github.com/dandan002/laser-turret",
-    language: "C++",
-    stargazers_count: 0,
+    summary: "A car that tracks a target, follows it, and points a laser at it.",
+    url: `${GITHUB}/laser-turret`,
+    image: "/work/card-robot.webp",
+    alt: "The robot car seen from above",
   },
   {
-    name: "quanta",
-    description: "Vibe-coded fitness tracking app.",
-    html_url: "https://github.com/dandan002/quanta",
-    language: "Swift",
-    stargazers_count: 0,
+    name: "copyroom",
+    summary: "Email for AI agents, on your own domain and your own server.",
+    url: `${GITHUB}/copyroom`,
+    image: "/work/card-copyroom.webp",
+    alt: "CopyRoom dashboard",
+  },
+  {
+    name: "split",
+    summary: "Scan a receipt, assign the items, settle up after the trip.",
+    url: `${GITHUB}/split`,
+    image: "/work/card-split.webp",
+    alt: "Split app on two phones",
+  },
+  {
+    name: "nosh",
+    summary: "Restaurant and cafe management: seating, orders, kitchen.",
+    url: `${GITHUB}/nosh`,
+    image: "/work/card-nosh.webp",
+    alt: "nosh seating plan",
+  },
+  {
+    name: "The Korea discount",
+    summary: "What Japan’s governance reforms say about Korean valuations.",
+    url: `${GITHUB}/kor-discount`,
+    image: "/work/card-korea.webp",
+    alt: "Chart of price-to-book ratios",
+  },
+  {
+    name: "Tantalum alloys",
+    summary: "Superconductor research for improved qubit coherence.",
+    url: `${GITHUB}/TaRe-Analysis-Code`,
+    image: "/work/card-sem.webp",
+    alt: "Electron microscope image of a tantalum alloy",
   },
 ];
+
+/** The "What I built" list. Each entry's scene lives in components/Built.tsx, in the same order. */
+export const FEATURED = [
+  {
+    name: "scholes",
+    description: "A medieval trading-hall game that teaches FX options, from spot to vanna and volga.",
+    url: `${GITHUB}/scholes`,
+  },
+  {
+    name: "globetime",
+    description: "A fun UI for time zone calculations. Is it too late to Slack Tokyo?",
+    url: `${GITHUB}/globetime`,
+  },
+  {
+    name: "laser-turret",
+    description: "A robot car that tracks a target, follows up to a point, and points a laser at it. Built for ECE 302 at Princeton, with Yiying Zhang.",
+    url: `${GITHUB}/laser-turret`,
+  },
+  {
+    name: "copyroom",
+    description: "Email for AI agents, on your own domain and your own server. You verify a domain once, then each agent gets a real address to send, receive and reply from.",
+    url: `${GITHUB}/copyroom`,
+  },
+];
+
+/** The "Also" grid. */
+export const MORE: Project[] = [
+  {
+    name: "Tantalum alloys for qubits",
+    summary: "Superconductor research for improved qubit coherence, at the Princeton de Leon Lab.",
+    url: `${GITHUB}/TaRe-Analysis-Code`,
+    image: "/work/card-sem.webp",
+    alt: "Electron microscope image of a tantalum alloy film",
+  },
+  {
+    name: "split",
+    summary: "Scan a receipt, assign the items, and settle up after the trip.",
+    url: `${GITHUB}/split`,
+    image: "/work/card-split.webp",
+    alt: "Split app on two phones",
+  },
+  {
+    name: "nosh",
+    summary: "Restaurant and cafe management: seating, orders and kitchen display.",
+    url: `${GITHUB}/nosh`,
+    image: "/work/card-nosh.webp",
+    alt: "nosh seating plan and waitlist",
+  },
+  {
+    name: "The Korea discount",
+    summary: "Replication package for a paper on corporate governance reform.",
+    url: `${GITHUB}/kor-discount`,
+    image: "/work/card-korea.webp",
+    alt: "Chart of price-to-book ratios, 2004 to 2024",
+  },
+];
+
+/** Projects without a picture. */
+export const TEXT_ONLY = [
+  {
+    name: "quanta",
+    summary: "Fitness tracker for the 75 Hard program, native on iOS.",
+    url: `${GITHUB}/quanta`,
+  },
+];
+
+export const FOOD = {
+  heading: "Eating my way around.",
+  blurb: "I keep a running list of places I’ve been and want to go — hit me up for recs.",
+  mapsList: "https://maps.app.goo.gl/HnVFL9gccERuvyZH7",
+  beli: "https://beliapp.co/app/itsdaniel",
+  /** Places named on the map before anyone points at it. Names must match lib/food.json. */
+  labels: ["Tomi Jazz", "Raoul's"],
+};
